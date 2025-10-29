@@ -137,11 +137,11 @@ const CartView = ({ cart, onRemoveFromCart, onGoToCheckout }) => {
                 <div className="flex-grow">
                   <h3 className="text-lg font-semibold">{item.name}</h3>
                   <p className="text-gray-600">
-                    ${item.price.toFixed(2)} x {item.quantity}
+                    Rs. {item.price.toFixed(2)} x {item.quantity}
                   </p>
                 </div>
                 <div className="text-lg font-semibold text-gray-800 mx-4">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  Rs. {(item.price * item.quantity).toFixed(2)}
                 </div>
                 <Button onClick={() => onRemoveFromCart(item.id)} variant="danger" className="text-sm">
                   Remove
@@ -152,7 +152,7 @@ const CartView = ({ cart, onRemoveFromCart, onGoToCheckout }) => {
           <div className="mt-8 pt-6 border-t-2">
             <div className="flex justify-between items-center text-2xl font-bold">
               <span className="text-gray-700">Total:</span>
-              <span className="text-purple-600">${cart.total.toFixed(2)}</span>
+              <span className="text-purple-600">Rs. {cart.total.toFixed(2)}</span>
             </div>
             <Button onClick={onGoToCheckout} className="w-full mt-6 text-lg">
               Proceed to Checkout
@@ -235,14 +235,14 @@ const ReceiptModal = ({ receipt, onClose }) => {
           <ul className="list-disc list-inside space-y-1">
             {receipt.itemsPurchased.map(item => (
               <li key={item.name}>
-                {item.name} (x{item.quantity}) - ${item.price.toFixed(2)} each
+                {item.name} (x{item.quantity}) - Rs. {item.price.toFixed(2)} each
               </li>
             ))}
           </ul>
         </div>
         <div className="flex justify-between items-center text-xl font-bold pt-4 mt-4 border-t">
           <span className="text-gray-700">Total Paid:</span>
-          <span className="text-purple-600">${receipt.total.toFixed(2)}</span>
+          <span className="text-purple-600">Rs. {receipt.total.toFixed(2)}</span>
         </div>
       </div>
       <Button onClick={onClose} className="w-full mt-6">
